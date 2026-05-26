@@ -461,31 +461,31 @@ Hypotheses contributing to answering this question:
     \end{experiments}
 \end{itemize}
 
-\begin{weboptional}{3. Annoying unknowns that may still be worth investigating}
-\subsubsection{Why do middle-layer MLPs have \emph{higher} entropy than the first or last layer?}
+% \begin{weboptional}{3. Annoying unknowns that may still be worth investigating}
+% \subsubsection{Why do middle-layer MLPs have \emph{higher} entropy than the first or last layer?}
 
-This is the opposite of the typical ``compression valleys'' phenomenon in the literature, where middle layers are reported to have low entropy.
+% This is the opposite of the typical ``compression valleys'' phenomenon in the literature, where middle layers are reported to have low entropy.
 
-\begin{itemize}
-  \item We mask the first 30 tokens, which are the positions most likely to contain the BOS token. BOS is a common attention sink and massive activation.
-  \item The last layer may have prediction-specific properties, based on evidence from my token-space analysis with the entropy-lens.
-\end{itemize}
+% \begin{itemize}
+%   \item We mask the first 30 tokens, which are the positions most likely to contain the BOS token. BOS is a common attention sink and massive activation.
+%   \item The last layer may have prediction-specific properties, based on evidence from my token-space analysis with the entropy-lens.
+% \end{itemize}
 
-\subsubsection{Why are some of our results different from \texorpdfstring{\citet{li2025tracing}}{Li et al.\ (2025)}?}
+% \subsubsection{Why are some of our results different from \texorpdfstring{\citet{li2025tracing}}{Li et al.\ (2025)}?}
 
-\begin{itemize}
-  \item On the fineweb RankMe being consistently somewhat lower than theirs:
-    \begin{itemize}
-      \item Perhaps different dataloading.
-      \item Perhaps they normalise.
-    \end{itemize}
-  \item On the per-layer RankMe:
-    \begin{itemize}
-      \item Most likely Pythia's prenorm sits before our hook, so we aren't really measuring the residual stream.
-      \item Potentially all-token selection vs last-token selection.
-    \end{itemize}
-\end{itemize}
-\end{weboptional}
+% \begin{itemize}
+%   \item On the fineweb RankMe being consistently somewhat lower than theirs:
+%     \begin{itemize}
+%       \item Perhaps different dataloading.
+%       \item Perhaps they normalise.
+%     \end{itemize}
+%   \item On the per-layer RankMe:
+%     \begin{itemize}
+%       \item Most likely Pythia's prenorm sits before our hook, so we aren't really measuring the residual stream.
+%       \item Potentially all-token selection vs last-token selection.
+%     \end{itemize}
+% \end{itemize}
+% \end{weboptional}
 
 
 
